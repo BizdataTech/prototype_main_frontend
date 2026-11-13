@@ -24,7 +24,7 @@ const AboutPage = () => {
                 Who We Are
               </h2>
               <p className="text-[1.5rem] font-light text-neutral-600 leading-relaxed">
-                Fortuneae FBM is a leading provider of premium building materials and construction solutions. We are committed to delivering quality products that meet the highest standards of excellence.
+                Fortune FBM is a leading provider of premium building materials and construction solutions. We are committed to delivering quality products that meet the highest standards of excellence.
               </p>
             </div>
             <div>

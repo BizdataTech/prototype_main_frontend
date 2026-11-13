@@ -15,7 +15,7 @@ const Footer = () => {
             <Link href="/" className="inline-block">
               <div className="leading-tight uppercase tracking-wider select-none">
                 <span className="text-white font-extrabold text-3xl sm:text-4xl tracking-tight">
-                  FORTUNEAE
+                  FORTUNE
                 </span>
                 <span className="text-gray-300 font-semibold text-sm sm:text-lg ml-2 tracking-widest block sm:inline mt-1 sm:mt-0">
                   FBM BUILDING MATERIAL
@@ -75,7 +75,7 @@ const Footer = () => {
         {/* Bottom Section */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 md:gap-4 text-[1.3rem] text-gray-400">
           <div className="text-center md:text-left">
-            &copy; {new Date().getFullYear()} Fortuneae FBM Building Material. All rights reserved.
+            &copy; {new Date().getFullYear()} Fortune FBM Building Material. All rights reserved.
           </div>
           <div className="flex flex-wrap justify-center items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">

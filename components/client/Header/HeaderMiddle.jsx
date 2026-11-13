@@ -44,7 +44,7 @@ const HeaderMiddle = () => {
           </button>
           <Link href="/">
             <div className="leading-tight uppercase tracking-wider select-none flex flex-col md:flex-row md:items-baseline">
-              <span className="text-[#b00015] font-extrabold text-[2.2rem] md:text-3xl tracking-tight leading-none" style={{ textShadow: "0 0 18px rgba(176,0,21,0.15)" }}>FORTUNEAE</span>
+              <span className="text-[#b00015] font-extrabold text-[2.2rem] md:text-3xl tracking-tight leading-none" style={{ textShadow: "0 0 18px rgba(176,0,21,0.15)" }}>FORTUNE</span>
               <span className="text-neutral-700 font-semibold text-[1rem] md:text-lg md:ml-2 tracking-widest hidden sm:inline-block mt-1 md:mt-0">FBM BUILDING MATERIAL</span>
             </div>
           </Link>

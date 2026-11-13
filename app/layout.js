@@ -16,7 +16,7 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Fortuneae FBM Building Material",
+  title: "Fortune FBM Building Material",
   description: "Ecommerce Application",
 };
 

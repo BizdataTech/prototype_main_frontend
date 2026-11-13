@@ -23,7 +23,7 @@ const CareerPage = () => {
                 Work With Us
               </h2>
               <p className="text-[1.5rem] font-light text-neutral-600 leading-relaxed">
-                We are always looking for passionate and talented individuals to join our growing team. At Fortuneae FBM, we believe in fostering an environment of innovation, collaboration, and continuous growth.
+                We are always looking for passionate and talented individuals to join our growing team. At Fortune FBM, we believe in fostering an environment of innovation, collaboration, and continuous growth.
               </p>
             </div>
 

@@ -107,11 +107,9 @@ const BannerCarousel = ({ banners = [], isHero = false }) => {
 
     const slideContent = (
       <div
-        className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-md flex flex-col justify-end w-full h-full"
+        className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-md flex flex-col justify-end w-full h-full bg-contain sm:bg-cover bg-center"
         style={{
           backgroundImage: imgUrl ? `url(${imgUrl})` : "none",
-          backgroundSize: "cover",
-          backgroundPosition: "center top",
           backgroundColor: imgUrl ? "#1e293b" : "#e2e8f0",
           cursor: isDragging ? "grabbing" : total > 1 ? "grab" : "default",
           userSelect: "none",

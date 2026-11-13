@@ -27,7 +27,7 @@ const TestimonialsPage = () => {
           </div>
           <div className="bg-neutral-50 p-8 border border-neutral-100 rounded-lg">
             <p className="text-[1.6rem] italic text-neutral-700 leading-relaxed mb-6">
-              &quot;We have been sourcing materials from Fortuneae for over five years. Their reliability and dedication to quality make them our preferred supplier in the UAE.&quot;
+              &quot;We have been sourcing materials from Fortune for over five years. Their reliability and dedication to quality make them our preferred supplier in the UAE.&quot;
             </p>
             <p className="text-[1.4rem] font-medium text-black uppercase tracking-wider">
               - Sarah L., Project Manager
