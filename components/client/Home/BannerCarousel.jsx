@@ -110,7 +110,7 @@ const BannerCarousel = ({ banners = [], isHero = false }) => {
         className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-md flex flex-col justify-end w-full h-full bg-contain bg-center bg-no-repeat"
         style={{
           backgroundImage: imgUrl ? `url(${imgUrl})` : "none",
-          backgroundColor: imgUrl ? "#1e293b" : "#e2e8f0",
+          backgroundColor: imgUrl ? "transparent" : "#e2e8f0",
           cursor: isDragging ? "grabbing" : total > 1 ? "grab" : "default",
           userSelect: "none",
         }}

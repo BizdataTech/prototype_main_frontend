@@ -318,7 +318,7 @@ const HomeBannerSection = ({
                   <img
                     src={banner.preview}
                     alt="banner preview"
-                    className="w-full h-[22rem] object-contain bg-neutral-100"
+                    className="w-full h-[22rem] object-contain"
                   />
                 ) : (
                   <div className="w-full h-[22rem] bg-neutral-200 flex items-center justify-center text-neutral-500">
