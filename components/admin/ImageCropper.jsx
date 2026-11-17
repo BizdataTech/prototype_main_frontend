@@ -65,8 +65,8 @@ export default function ImageCropper({ src, onCrop, onCancel, filename = "croppe
         const dh = Math.round(nh * scale);
         setDisplaySize({ w: dw, h: dh });
 
-        const cw = initialAspect ? Math.min(dw * 0.8, dh * 0.8 * initialAspect) : dw * 0.8;
-        const ch = initialAspect ? cw / initialAspect : dh * 0.8;
+        const cw = initialAspect ? Math.min(dw, dh * initialAspect) : dw;
+        const ch = initialAspect ? cw / initialAspect : dh;
         setCrop({
           x: Math.round((dw - cw) / 2),
           y: Math.round((dh - ch) / 2),
@@ -170,10 +170,16 @@ export default function ImageCropper({ src, onCrop, onCancel, filename = "croppe
   useEffect(() => { draw(); }, [draw]);
 
   // ── Clamp helper ──────────────────────────────────────────────────────────
-  const clamp = (c, dw, dh) => {
+  const clamp = (c, dw, dh, ratio = aspect) => {
     let { x, y, w, h } = c;
-    w = Math.max(MIN_SIZE, Math.min(w, dw));
-    h = Math.max(MIN_SIZE, Math.min(h, dh));
+    if (ratio) {
+      const maxW = Math.min(dw, dh * ratio);
+      w = Math.max(Math.min(w, h * ratio, maxW), Math.min(MIN_SIZE, maxW));
+      h = w / ratio;
+    } else {
+      w = Math.max(MIN_SIZE, Math.min(w, dw));
+      h = Math.max(MIN_SIZE, Math.min(h, dh));
+    }
     x = Math.max(0, Math.min(x, dw - w));
     y = Math.max(0, Math.min(y, dh - h));
     return { x, y, w, h };
@@ -269,9 +275,15 @@ export default function ImageCropper({ src, onCrop, onCancel, filename = "croppe
     setAspect(a);
     if (!a) return;
     setCrop(prev => {
-      const newH = prev.w / a;
       const { w: dw, h: dh } = displaySize;
-      return clamp({ ...prev, h: newH }, dw, dh);
+      const newW = Math.min(prev.w, prev.h * a, dw, dh * a);
+      const newH = newW / a;
+      return clamp({
+        x: prev.x + (prev.w - newW) / 2,
+        y: prev.y + (prev.h - newH) / 2,
+        w: newW,
+        h: newH,
+      }, dw, dh, a);
     });
   };
 
