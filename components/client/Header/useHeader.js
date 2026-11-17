@@ -29,7 +29,7 @@ export const useHeader = () => {
   useEffect(() => {
     if (!categories || categories.length === 0) return;
     // Filter level 1 or parent-less categories as root categories
-    const preferredOrder = ["acrylic", "polycarbonate", "acp"];
+    const preferredOrder = ["acp", "polycarbonate", "acrylic"];
     const getPriority = (title) => {
       const normalizedTitle = title?.trim().toLowerCase() || "";
       const index = preferredOrder.findIndex((name) =>
