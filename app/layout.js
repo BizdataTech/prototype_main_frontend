@@ -16,13 +16,17 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Fortune FBM Building Material",
+  title: "Fortune Building Materials",
   description: "Ecommerce Application",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${roboto.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      className={`${roboto.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
       <body className="antialiased bg-[#f5f5f5]" suppressHydrationWarning>
         <AppProvider>{children}</AppProvider>
       </body>

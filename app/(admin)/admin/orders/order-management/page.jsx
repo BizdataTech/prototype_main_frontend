@@ -28,9 +28,7 @@ const OrderManagement = () => {
   const fetchOrder = async () => {
     try {
       setLoading(true);
-      // Wait, there's no admin-specific getOrderById, but the normal one works if no auth guard.
-      // Wait, let's use the normal route /api/orders/:id
-      const res = await axios.get(`${NEXT_PUBLIC_BACKEND_URL}/api/orders/${orderId}`, {
+      const res = await axios.get(`${NEXT_PUBLIC_BACKEND_URL}/api/admin/orders/${orderId}`, {
         withCredentials: true,
       });
       setOrder(res.data.order);

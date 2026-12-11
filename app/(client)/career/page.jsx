@@ -23,7 +23,7 @@ const CareerPage = () => {
                 Work With Us
               </h2>
               <p className="text-[1.5rem] font-light text-neutral-600 leading-relaxed">
-                We are always looking for passionate and talented individuals to join our growing team. At Fortune FBM, we believe in fostering an environment of innovation, collaboration, and continuous growth.
+                We are always looking for passionate and talented individuals to join our growing team. At Fortune Building Materials, we believe in fostering an environment of innovation, collaboration, and continuous growth.
               </p>
             </div>
 
@@ -50,7 +50,7 @@ const CareerPage = () => {
                 Our Address
               </h2>
               <address className="text-[1.5rem] font-light text-neutral-700 leading-loose not-italic">
-                <p className="font-medium text-black text-[1.6rem]">Fortune Building Material</p>
+                <p className="font-medium text-black text-[1.6rem]">Fortune Building Materials</p>
                 <p>Ajman, UAE</p>
               </address>
             </div>

@@ -25,7 +25,7 @@ const ContactPage = () => {
                 Visit Us
               </h2>
               <address className="text-[1.5rem] font-light text-neutral-700 leading-loose not-italic">
-                <p className="font-medium text-black text-[1.6rem]">Fortune Building Material</p>
+                <p className="font-medium text-black text-[1.6rem]">Fortune Building Materials</p>
                 <p>Ajman, UAE</p>
               </address>
             </div>

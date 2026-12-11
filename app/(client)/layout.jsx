@@ -1,5 +1,6 @@
 import Footer from "@/components/client/Footer/Footer";
 import Header from "@/components/client/Header/Header";
+import ChatbotWidget from "@/components/client/ChatbotWidget";
 import { Toaster } from "sonner";
 
 export default function ClientLayout({ children }) {
@@ -11,6 +12,7 @@ export default function ClientLayout({ children }) {
         {children}
       </div>
       <Footer />
+      <ChatbotWidget />
     </div>
   );
 }

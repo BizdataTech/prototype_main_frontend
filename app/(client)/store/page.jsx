@@ -24,7 +24,7 @@ const StorePage = () => {
                 Store Address
               </h2>
               <address className="text-[1.5rem] font-light text-neutral-700 leading-loose not-italic">
-                <p className="font-medium text-black text-[1.6rem]">Fortune Building Material</p>
+                <p className="font-medium text-black text-[1.6rem]">Fortune Building Materials</p>
                 <p>Ajman, UAE</p>
               </address>
             </div>
@@ -48,7 +48,7 @@ const StorePage = () => {
                 Getting Here
               </h2>
               <div className="text-[1.5rem] font-light text-neutral-600 leading-relaxed">
-                <p className="mb-4">We are located at Fortune Building Material in Ajman, United Arab Emirates.</p>
+                <p className="mb-4">We are located at Fortune Building Materials in Ajman, United Arab Emirates.</p>
                 <p>Easily accessible by road and public transport. Ample parking is available on-site for visitors.</p>
               </div>
             </div>

@@ -18,7 +18,7 @@ const Footer = () => {
                   FORTUNE
                 </span>
                 <span className="text-gray-300 font-semibold text-sm sm:text-lg ml-2 tracking-widest block sm:inline mt-1 sm:mt-0">
-                  FBM BUILDING MATERIAL
+                  BUILDING MATERIALS
                 </span>
               </div>
             </Link>
@@ -45,7 +45,7 @@ const Footer = () => {
           <div className="flex flex-col gap-8 w-full lg:w-1/3 lg:items-end text-left lg:text-right mt-6 lg:mt-0">
             {/* Address */}
             <div className="text-gray-300 text-[1.4rem] sm:text-[1.5rem] leading-relaxed">
-              <p className="font-bold text-white text-[1.6rem] sm:text-[1.7rem] mb-3">Fortune Building Material</p>
+              <p className="font-bold text-white text-[1.6rem] sm:text-[1.7rem] mb-3">Fortune Building Materials</p>
               <p className="font-medium text-gray-400">Ajman, UAE</p>
               <div className="flex flex-col lg:items-end gap-2 mt-4 font-semibold text-[1.5rem]">
                 <a href="tel:+971521009121" className="hover:text-white transition-colors">+971 52 100 9121</a>
@@ -75,7 +75,7 @@ const Footer = () => {
         {/* Bottom Section */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 md:gap-4 text-[1.3rem] text-gray-400">
           <div className="text-center md:text-left">
-            &copy; {new Date().getFullYear()} Fortune FBM Building Material. All rights reserved.
+            &copy; {new Date().getFullYear()} Fortune Building Materials. All rights reserved.
           </div>
           <div className="flex flex-wrap justify-center items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">
