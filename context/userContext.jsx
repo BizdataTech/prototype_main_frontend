@@ -81,6 +81,7 @@ const UserProvider = ({ children }) => {
           existingUser: true,
           error: data.message || "An account with this email already exists",
         };
+
       }
       if (!response.ok) {
         return {
@@ -95,6 +96,54 @@ const UserProvider = ({ children }) => {
       console.error("error:", error);
       return {
         error: error.message || "Unable to create account. Please try again.",
+      };
+    }
+  };
+
+  const forgotPassword = async (email) => {
+    try {
+      const response = await fetch(
+        `${NEXT_PUBLIC_BACKEND_URL}/api/auth/forgot-password`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        },
+      );
+      const data = await response.json();
+      if (!response.ok) {
+        return {
+          error: data.message || "Unable to send reset email. Please try again.",
+        };
+      }
+      return { success: true, message: data.message };
+    } catch (error) {
+      return {
+        error: error.message || "Unable to send reset email. Please try again.",
+      };
+    }
+  };
+
+  const resetPassword = async (token, password, confirmPassword) => {
+    try {
+      const response = await fetch(
+        `${NEXT_PUBLIC_BACKEND_URL}/api/auth/reset-password/${encodeURIComponent(token)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password, confirmPassword }),
+        },
+      );
+      const data = await response.json();
+      if (!response.ok) {
+        return {
+          error: data.message || "Unable to reset password. Please try again.",
+        };
+      }
+      return { success: true, message: data.message };
+    } catch (error) {
+      return {
+        error: error.message || "Unable to reset password. Please try again.",
       };
     }
   };
@@ -234,6 +283,8 @@ const UserProvider = ({ children }) => {
     authLoading,
     loginUser,
     registerUser,
+    forgotPassword,
+    resetPassword,
     logoutUser,
     updateProfile,
     changePassword,

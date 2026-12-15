@@ -171,12 +171,12 @@ const SignInForm = () => {
       </div>
 
       <div className="flex items-center justify-end">
-        <a
-          href="mailto:info@fortuneaefbm.com?subject=Fortune%20Password%20Reset"
+        <Link
+          href="/register/forgot-password"
           className="text-[1.35rem] font-semibold text-[#465985] transition hover:text-[#1d2a52] hover:underline"
         >
           Forgot password?
-        </a>
+        </Link>
       </div>
 
       <button
