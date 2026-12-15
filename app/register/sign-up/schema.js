@@ -2,14 +2,12 @@ import { z } from "zod";
 
 const signupSchema = z
   .object({
-    username: z.string().nonempty("Field required"),
-    email: z.string().email("Enter valid email").nonempty("Field required"),
-    phone: z.string().nonempty("Field required"),
-    pincode: z.string().nonempty("Field required"),
-    locality: z.string().optional(),
-    address: z.string().nonempty("Field required"),
-    city: z.string().nonempty("Field required"),
-    state: z.string().nonempty("Field required"),
+    username: z.string().trim().nonempty("Full name is required"),
+    email: z
+      .string()
+      .trim()
+      .email("Enter a valid email address")
+      .nonempty("Email address is required"),
     password: z
       .string()
       .min(6, "Min 6 chars required")
@@ -17,7 +15,7 @@ const signupSchema = z
     confirm_password: z.string().nonempty("Field required"),
   })
   .refine((data) => data.password === data.confirm_password, {
-    message: "Invalid password",
+    message: "Passwords do not match",
     path: ["confirm_password"],
   });
 

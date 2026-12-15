@@ -43,16 +43,25 @@ const UserProvider = ({ children }) => {
       });
       let data = await response.json();
       if (response.status === 401) {
-        return { wrongCredentials: true };
+        return {
+          wrongCredentials: true,
+          error: data.message || "Invalid email or password",
+        };
       }
-      if (!response.ok) throw new Error();
+      if (!response.ok) {
+        return {
+          error: data.message || "Unable to sign in. Please try again.",
+        };
+      }
       console.log("data:", data);
       console.log("user:", data.user);
       setUser(data.user);
       return true;
     } catch (error) {
       console.error(error.message);
-      return false;
+      return {
+        error: error.message || "Unable to sign in. Please try again.",
+      };
     }
   };
   const registerUser = async (userData) => {
@@ -68,16 +77,25 @@ const UserProvider = ({ children }) => {
       });
       let data = await response.json();
       if (response.status === 400) {
-        return { existingUser: true };
+        return {
+          existingUser: true,
+          error: data.message || "An account with this email already exists",
+        };
       }
-      if (!response.ok) throw new Error(data.message);
+      if (!response.ok) {
+        return {
+          error: data.message || "Unable to create account. Please try again.",
+        };
+      }
       console.log("data:", data);
       console.log("user:", data.user);
       setUser(data.user);
       return true;
     } catch (error) {
-      toast.error("error:", error.message);
       console.error("error:", error);
+      return {
+        error: error.message || "Unable to create account. Please try again.",
+      };
     }
   };
 

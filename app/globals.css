@@ -18,10 +18,42 @@ html {
 }
 
 .input--form {
-  @apply w-full border border-neutral-400 py-4 px-4 text-[1.6rem] rounded-[.5rem];
+  @apply w-full rounded-[1.2rem] border border-slate-200 bg-white px-5 py-4 text-[1.6rem] text-slate-900 shadow-sm transition-all duration-200;
+}
+.input--form:hover {
+  @apply border-slate-300;
+}
+.input--form:focus {
+  border-color: #334155;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(51, 65, 85, 0.1);
+}
+.input--form::placeholder {
+  @apply text-slate-400;
 }
 .error--input {
-  @apply text-[1.55rem] text-red-800 mt-1 ml-2;
+  @apply mt-2 ml-1 text-[1.35rem] text-red-700;
+}
+
+.auth-page-enter {
+  animation: auth-page-enter 0.45s ease-out both;
+}
+
+@keyframes auth-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page-enter {
+    animation: none;
+  }
 }
 
 .text--body {

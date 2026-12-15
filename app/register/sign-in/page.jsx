@@ -1,12 +1,14 @@
-import FormHead from "../components/FormHead";
+import AuthShell from "../components/AuthShell";
 import SignInForm from "./SignInForm";
 
 const SignIn = () => {
   return (
-    <div>
-      <FormHead text="Log in before further action!" />
+    <AuthShell
+      title="Welcome Back"
+      subtitle="Sign in to your Fortune account"
+    >
       <SignInForm />
-    </div>
+    </AuthShell>
   );
 };
 export default SignIn;

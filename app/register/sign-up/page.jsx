@@ -1,12 +1,14 @@
-import FormHead from "../components/FormHead";
+import AuthShell from "../components/AuthShell";
 import SignUpForm from "./SignUpForm";
 
 const SignUp = () => {
   return (
-    <div className="h-full">
-      <FormHead text="let's register first" />
+    <AuthShell
+      title="Create Your Account"
+      subtitle="Join Fortune for a faster, more personal shopping experience"
+    >
       <SignUpForm />
-    </div>
+    </AuthShell>
   );
 };
 export default SignUp;
