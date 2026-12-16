@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 const AuthShell = ({ title, subtitle, children }) => {
   return (
     <section
@@ -9,24 +7,6 @@ const AuthShell = ({ title, subtitle, children }) => {
       <div className="relative overflow-hidden bg-gradient-to-br from-[#dce9ff] via-[#e7e1ff] to-[#cfdcff] p-7 sm:p-10 lg:flex lg:min-h-[680px] lg:flex-col lg:justify-between lg:p-12">
         <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-white/45 blur-2xl" />
         <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#9bb8ff]/35 blur-3xl" />
-
-        <Link
-          href="/"
-          aria-label="Fortune home"
-          className="relative z-10 inline-flex items-center gap-3"
-        >
-          <span className="grid h-12 w-12 place-items-center rounded-[1.2rem] bg-[#151515] text-[2.2rem] font-black text-white shadow-lg">
-            F
-          </span>
-          <span>
-            <span className="block text-[2.2rem] font-black tracking-[0.16em] text-[#171717]">
-              FORTUNE
-            </span>
-            <span className="block text-[1.05rem] font-semibold uppercase tracking-[0.22em] text-slate-600">
-              Building Materials
-            </span>
-          </span>
-        </Link>
 
         <div className="relative z-10 hidden lg:block">
           <p className="mb-4 text-[1.3rem] font-bold uppercase tracking-[0.22em] text-[#4d5d83]">
