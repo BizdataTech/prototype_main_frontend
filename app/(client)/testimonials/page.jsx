@@ -21,16 +21,10 @@ const TestimonialsPage = () => {
             <p className="text-[1.6rem] italic text-neutral-700 leading-relaxed mb-6">
               &quot;Fortune Building Materials provided us with exceptional-quality materials for our recent commercial project. The sealing equipment performed flawlessly, and their customer service was outstanding.&quot;
             </p>
-            <p className="text-[1.4rem] font-medium text-black uppercase tracking-wider">
-              - Ahmed R., Lead Contractor
-            </p>
           </div>
           <div className="bg-neutral-50 p-8 border border-neutral-100 rounded-lg">
             <p className="text-[1.6rem] italic text-neutral-700 leading-relaxed mb-6">
               &quot;We have been sourcing materials from Fortune Building Materials for over five years. Their reliability and dedication to quality make them our preferred supplier in the UAE.&quot;
-            </p>
-            <p className="text-[1.4rem] font-medium text-black uppercase tracking-wider">
-              - Sarah L., Project Manager
             </p>
           </div>
         </div>
