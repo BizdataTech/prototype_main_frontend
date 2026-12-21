@@ -20,9 +20,83 @@ const STAGES = [
   { label: "Delivered", icon: HouseLine },
 ];
 
+const formatAmount = (amount) =>
+  `AED ${Number(amount || 0).toFixed(2)}`;
+
+const buildWhatsAppMessage = (order) => {
+  const address = order.shippingAddress || {};
+  const account = order.userId && typeof order.userId === "object" ? order.userId : {};
+  const customerName =
+    address.name ||
+    [address.firstName, address.lastName].filter(Boolean).join(" ") ||
+    account.name ||
+    "Not provided";
+  const customerPhone =
+    address.phone || account.phone || "Not provided";
+  const customerEmail =
+    address.email || account.email || "Not provided";
+  const items = (order.items || []).filter((item) => item.productId);
+  const subtotal = items.reduce(
+    (sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 0),
+    0,
+  );
+  const grandTotal = Number(order.totalAmount || 0);
+  const additionalAmount = grandTotal - subtotal;
+
+  const itemLines = items.flatMap((item) => {
+    const product = item.productId;
+    const title =
+      product.product_title ||
+      product.parentId?.product_title ||
+      "Unknown Product";
+    const sku = product.sku || product.parentId?.sku || "Not available";
+    const unitPrice = Number(item.price || 0);
+    return [
+      `Product Name: ${title}`,
+      `Product SKU: ${sku}`,
+      `Quantity: ${item.quantity}`,
+      `Unit Price: AED ${unitPrice.toFixed(2)}`,
+      `Subtotal: AED ${(unitPrice * Number(item.quantity || 0)).toFixed(2)}`,
+      "",
+    ];
+  });
+
+  return [
+    "FORTUNE BUILDING MATERIALS",
+    "NEW ORDER RECEIVED",
+    "",
+    `Order ID: ${order._id}`,
+    `Customer Name: ${customerName}`,
+    `Phone Number: ${customerPhone}`,
+    `Email Address: ${customerEmail}`,
+    "",
+    "DELIVERY ADDRESS:",
+    `Full Address: ${address.address || "Not provided"}`,
+    `City: ${address.city || "Not provided"}`,
+    `State: ${address.state || "Not provided"}`,
+    `PIN Code: ${address.pincode || address.postalCode || "Not provided"}`,
+    "",
+    "ORDER DETAILS:",
+    ...itemLines,
+    "ORDER SUMMARY:",
+    `Subtotal: AED ${subtotal.toFixed(2)}`,
+    `Delivery Charges: ${additionalAmount > 0 ? `AED ${additionalAmount.toFixed(2)} (includes any additional charges)` : "Not available"}`,
+    "Discount: Not available",
+    `Grand Total: AED ${grandTotal.toFixed(2)}`,
+    "",
+    "PAYMENT DETAILS:",
+    `Payment Method: ${order.paymentMethod || "Cash on Delivery"}`,
+    `Payment Status: ${order.paymentStatus || "Pending"}`,
+    `Order Status: ${order.orderStatus || "New Order"}`,
+    "",
+    "Thank you!",
+  ].join("\n");
+};
+
 const OrderSummaryContent = () => {
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [copyStatus, setCopyStatus] = useState("");
   const searchParams = useSearchParams();
 
   useEffect(() => {
@@ -92,6 +166,39 @@ const OrderSummaryContent = () => {
 
   const currentStageIndex = getStatusIndex(order.orderStatus);
 
+  const openWhatsApp = () => {
+    const number = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919048499445").replace(
+      /\D/g,
+      "",
+    );
+    const message = buildWhatsAppMessage(order);
+    const openedWindow = window.open(
+      `https://wa.me/${number}?text=${encodeURIComponent(message)}`,
+      "_blank",
+    );
+    if (openedWindow) {
+      openedWindow.opener = null;
+    } else {
+      setCopyStatus("WhatsApp could not open. Use Copy Order Details below.");
+    }
+  };
+
+  const copyOrderDetails = async () => {
+    const message = buildWhatsAppMessage(order);
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopyStatus("Order details copied.");
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = message;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      setCopyStatus("Order details copied.");
+    }
+  };
+
   const bannerInfo = () => {
     if (isCancelled) {
       return {
@@ -112,7 +219,7 @@ const OrderSummaryContent = () => {
       };
     }
     return {
-      title: "Order Confirmed",
+      title: "Order Successful",
       icon: <Check size={32} weight="light" className="text-black" />,
       text: "Thank you for your purchase. We have received your order and will contact you regarding delivery.",
       colorClass: "border-black text-black",
@@ -140,9 +247,38 @@ const OrderSummaryContent = () => {
           <p className="text-[1.5rem] text-neutral-500 max-w-[45rem] leading-relaxed mb-8">
             {banner.text}
           </p>
+          {!isCancelled && (
+            <div className="flex flex-col items-center gap-4">
+              <button
+                type="button"
+                onClick={openWhatsApp}
+                className="bg-[#25D366] hover:bg-[#1ebe57] text-white text-[1.3rem] uppercase tracking-widest px-10 py-5 transition-colors flex items-center gap-4"
+              >
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2a9.84 9.84 0 0 0-8.39 15l-1.1 4.02 4.12-1.08A9.86 9.86 0 1 0 12.04 2Zm0 18.08a8.12 8.12 0 0 1-4.14-1.13l-.3-.18-2.45.64.65-2.38-.2-.31a8.15 8.15 0 1 1 6.44 3.36Zm4.47-6.1c-.24-.12-1.45-.71-1.67-.79-.22-.08-.39-.12-.55.12-.16.24-.64.79-.78.95-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.64-1.21-1.44-1.35-1.68-.14-.24-.01-.37.11-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.24-.85.83-.85 2.03s.87 2.35.99 2.51c.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.45-.59 1.65-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/>
+                </svg>
+                Send Order Details on WhatsApp
+              </button>
+              <p className="text-[1.2rem] text-neutral-500">
+                Click the button and press Send in WhatsApp to share your order.
+              </p>
+              <button
+                type="button"
+                onClick={copyOrderDetails}
+                className="text-[1.2rem] uppercase tracking-widest border-b border-black pb-1"
+              >
+                Copy Order Details
+              </button>
+              {copyStatus && (
+                <p role="status" className="text-[1.2rem] text-neutral-600">
+                  {copyStatus}
+                </p>
+              )}
+            </div>
+          )}
           <Link
             href="/"
-            className="bg-black hover:bg-neutral-800 text-white text-[1.3rem] uppercase tracking-widest px-12 py-5 transition-colors flex items-center gap-4"
+            className="mt-8 bg-black hover:bg-neutral-800 text-white text-[1.3rem] uppercase tracking-widest px-12 py-5 transition-colors flex items-center gap-4"
           >
             Continue Shopping <ArrowRight size={18} />
           </Link>
@@ -275,7 +411,7 @@ const OrderSummaryContent = () => {
                   Total Amount
                 </span>
                 <span className="font-medium text-[2rem]">
-                  AED {order.totalAmount}
+                  {formatAmount(order.totalAmount)}
                 </span>
               </div>
             </div>
