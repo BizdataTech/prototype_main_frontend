@@ -2,7 +2,25 @@
 
 import { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "phosphor-react";
+
+const cloudinaryImageLoader = ({ src, width }) => {
+  if (!src.includes("res.cloudinary.com") || !src.includes("/image/upload/")) {
+    return src;
+  }
+
+  const [urlWithoutQuery] = src.split("?");
+  const uploadMarker = "/image/upload/";
+  const uploadIndex = urlWithoutQuery.indexOf(uploadMarker);
+  if (uploadIndex === -1) return src;
+
+  const prefix = urlWithoutQuery.slice(0, uploadIndex + uploadMarker.length);
+  const assetPath = urlWithoutQuery.slice(uploadIndex + uploadMarker.length);
+  const optimizedWidth = Math.min(Math.max(width, 320), 1920);
+
+  return `${prefix}f_auto,q_auto:good,c_limit,w_${optimizedWidth}/${assetPath}`;
+};
 
 /**
  * BannerCarousel - A horizontal sliding image carousel driven by dynamic backend data.
@@ -97,24 +115,37 @@ const BannerCarousel = ({ banners = [], isHero = false }) => {
 
   if (total === 0) return null;
 
-  const heightClass = isHero
-    ? "h-[320px] sm:h-[440px] md:h-[540px] lg:h-[600px]"
-    : "h-[200px] sm:h-[260px] md:h-[360px]";
-
   const renderSlide = (banner, index) => {
     const imgUrl = failedImages[index] ? null : banner.image.url;
     const hasText = banner.heading || banner.subtitle || banner.button_text;
+    const shouldRenderImage =
+      index === 0 || Math.abs(index - currentIndex) <= 1;
 
     const slideContent = (
       <div
-        className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-md flex flex-col justify-end w-full h-full bg-contain bg-center bg-no-repeat"
+        className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-md flex flex-col justify-end w-full h-full"
         style={{
-          backgroundImage: imgUrl ? `url(${imgUrl})` : "none",
-          backgroundColor: imgUrl ? "transparent" : "#e2e8f0",
           cursor: isDragging ? "grabbing" : total > 1 ? "grab" : "default",
           userSelect: "none",
         }}
       >
+        {imgUrl && shouldRenderImage && (
+          <Image
+            loader={cloudinaryImageLoader}
+            src={imgUrl}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 95vw, 90vw"
+            style={{ objectFit: "contain", objectPosition: "center" }}
+            preload={isHero && index === 0 && currentIndex === 0}
+            loading={
+              isHero && index === 0 && currentIndex === 0 ? undefined : "lazy"
+            }
+            onError={() =>
+              setFailedImages((prev) => ({ ...prev, [index]: true }))
+            }
+          />
+        )}
         {!imgUrl && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-neutral-400">
             <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -124,14 +155,6 @@ const BannerCarousel = ({ banners = [], isHero = false }) => {
             </svg>
             <span className="text-[1.3rem] font-medium">Image unavailable</span>
           </div>
-        )}
-        {!failedImages[index] && (
-          <img
-            src={banner.image.url}
-            alt=""
-            className="hidden"
-            onError={() => setFailedImages((prev) => ({ ...prev, [index]: true }))}
-          />
         )}
         {hasText && imgUrl && (
           <div className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/28 to-transparent pointer-events-none" />

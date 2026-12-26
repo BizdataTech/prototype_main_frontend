@@ -167,21 +167,21 @@ const ChatbotWidget = () => {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-[100]">
+    <div className="fixed bottom-5 right-5 z-[100] lg:right-7 lg:bottom-7">
       {isOpen && (
         <section
           aria-label="Store assistant"
-          className="mb-3 flex h-[min(34rem,75vh)] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-2xl"
+          className="mb-3 flex h-[42rem] max-h-[85vh] w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-2xl sm:h-[44rem] sm:w-[30rem] lg:h-[52rem] lg:w-[38rem]"
         >
-          <header className="flex items-center justify-between bg-black px-4 py-3 text-white">
+          <header className="flex items-center justify-between bg-black px-5 py-4 text-white lg:px-6 lg:py-5">
             <div>
-              <p className="font-semibold">Store assistant</p>
-              <p className="text-xs text-neutral-300">Simple help, no AI fees</p>
+              <p className="text-lg font-semibold lg:text-xl">Store assistant</p>
+              <p className="text-xs text-neutral-300 lg:text-sm">Simple help, no AI fees</p>
             </div>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="rounded px-2 py-1 text-xl leading-none hover:bg-neutral-700"
+              className="rounded-md px-3 py-2 text-2xl leading-none hover:bg-neutral-700"
               aria-label="Close chat"
             >
               &times;
@@ -293,13 +293,13 @@ const ChatbotWidget = () => {
               onChange={(event) => setInput(event.target.value)}
               maxLength={80}
               placeholder={searchMode ? "Product name or SKU" : "Ask a question"}
-              className="min-w-0 flex-1 rounded-md border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-black"
+              className="min-w-0 flex-1 rounded-md border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-black"
               aria-label="Message"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
-              className="rounded-md bg-black px-3 py-2 text-sm text-white disabled:opacity-50"
+              className="rounded-md bg-black px-4 py-2.5 text-sm text-white disabled:opacity-50"
             >
               {isLoading ? "..." : "Send"}
             </button>
@@ -310,10 +310,23 @@ const ChatbotWidget = () => {
       <button
         type="button"
         onClick={() => setIsOpen((open) => !open)}
-        className="ml-auto flex h-14 items-center justify-center rounded-full bg-black px-5 font-medium text-white shadow-lg transition hover:bg-neutral-800"
+        className="ml-auto flex h-16 items-center justify-center gap-2 rounded-full bg-black px-6 text-base font-semibold text-white shadow-xl ring-2 ring-white transition hover:bg-neutral-800 lg:h-20 lg:px-8 lg:text-xl"
         aria-label={isOpen ? "Close store assistant" : "Open store assistant"}
       >
-        {isOpen ? "Close" : "Chat"}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-6 w-6 lg:h-8 lg:w-8"
+        >
+          <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+          <path d="M8 9h8M8 13h5" />
+        </svg>
+        <span>{isOpen ? "Close" : "Chat with us"}</span>
       </button>
     </div>
   );
