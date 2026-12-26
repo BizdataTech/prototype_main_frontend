@@ -1,9 +1,52 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { LinkedinLogo, InstagramLogo, FacebookLogo } from "phosphor-react";
+import {
+  LinkedinLogo,
+  InstagramLogo,
+  FacebookLogo,
+  Phone,
+} from "phosphor-react";
+
+const phoneNumbers = [
+  { href: "tel:+971521009121", label: "+971 52 100 9121" },
+  { href: "tel:+971521009960", label: "+971 52 100 9960" },
+  { href: "tel:+971525976798", label: "+971 52 597 6798" },
+];
 
 const Footer = () => {
+  const [isMobile, setIsMobile] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState("");
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const updateMobileState = () => setIsMobile(mobileQuery.matches);
+
+    updateMobileState();
+    mobileQuery.addEventListener("change", updateMobileState);
+    return () =>
+      mobileQuery.removeEventListener("change", updateMobileState);
+  }, []);
+
+  const copyPhoneNumber = async (phone) => {
+    try {
+      await navigator.clipboard.writeText(phone.label);
+    } catch {
+      const textArea = document.createElement("textarea");
+      textArea.value = phone.label;
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textArea);
+    }
+
+    setCopiedPhone(phone.href);
+    window.setTimeout(() => setCopiedPhone(""), 1500);
+  };
+
   return (
     <footer className="bg-[#0a0a0a] text-white pt-20 pb-10 px-6 sm:px-12 lg:px-24">
       <div className="max-w-[1400px] mx-auto">
@@ -48,9 +91,36 @@ const Footer = () => {
               <p className="font-bold text-white text-[1.6rem] sm:text-[1.7rem] mb-3">Fortune Building Materials</p>
               <p className="font-medium text-gray-400">Ajman, UAE</p>
               <div className="flex flex-col lg:items-end gap-2 mt-4 font-semibold text-[1.5rem]">
-                <a href="tel:+971521009121" className="hover:text-white transition-colors">+971 52 100 9121</a>
-                <a href="tel:+971521009960" className="hover:text-white transition-colors">+971 52 100 9960</a>
-                <a href="tel:+971525976798" className="hover:text-white transition-colors">+971 52 597 6798</a>
+                {phoneNumbers.map((phone) => (
+                  isMobile ? (
+                    <a
+                      key={phone.href}
+                      href={phone.href}
+                      aria-label={`Call ${phone.label}`}
+                      title={`Call ${phone.label}`}
+                      className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                    >
+                      <Phone size={18} weight="fill" aria-hidden="true" />
+                      <span>{phone.label}</span>
+                    </a>
+                  ) : (
+                    <button
+                      key={phone.href}
+                      type="button"
+                      onClick={() => copyPhoneNumber(phone)}
+                      aria-label={`Copy ${phone.label}`}
+                      title={`Copy ${phone.label}`}
+                      className="inline-flex items-center gap-2 hover:text-white transition-colors cursor-pointer"
+                    >
+                      <Phone size={18} weight="fill" aria-hidden="true" />
+                      <span>
+                        {copiedPhone === phone.href
+                          ? "Copied!"
+                          : phone.label}
+                      </span>
+                    </button>
+                  )
+                ))}
               </div>
             </div>
 
