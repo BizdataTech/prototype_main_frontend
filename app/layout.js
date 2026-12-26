@@ -16,8 +16,17 @@ const inter = Inter({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://www.fortuneae.com"),
   title: "Fortune Building Materials",
-  description: "Ecommerce Application",
+  description:
+    "Fortune Building Materials supplies building materials, construction supplies, hardware and tools in the UAE.",
+  openGraph: {
+    siteName: "Fortune Building Materials",
+    locale: "en_AE",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }) {

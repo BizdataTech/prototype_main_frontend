@@ -1,12 +1,14 @@
-const { AdminProvider } = require("./AdminContext");
-const { default: AdminLayout } = require("./AdminLayout");
+import { AdminProvider } from "./AdminContext";
+import AdminLayout from "./AdminLayout";
 
-const Layout = ({ children }) => {
+export const metadata = {
+  robots: { index: false, follow: false },
+};
+
+export default function Layout({ children }) {
   return (
     <AdminProvider>
       <AdminLayout>{children}</AdminLayout>
     </AdminProvider>
   );
-};
-
-export default Layout;
+}
