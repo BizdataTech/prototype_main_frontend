@@ -62,6 +62,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ProductLayout({ children, params }) {
   const { id } = await params;
+  const canonical = `${siteUrl}/product/${encodeURIComponent(id)}`;
   const product = await getProduct(id);
   const name =
     product?.parent?.product_title || product?.product_title || product?.title;
@@ -107,12 +108,15 @@ export default async function ProductLayout({ children, params }) {
       : numericRegularPrice > 0
         ? numericRegularPrice
         : undefined;
+  const configuredCurrency = process.env.NEXT_PUBLIC_CURRENCY?.trim();
   const backendCurrency =
     product.currency || product.currency_code || product.priceCurrency;
   const currency =
     typeof backendCurrency === "string" && backendCurrency.trim()
       ? backendCurrency.trim()
-      : undefined;
+      : typeof configuredCurrency === "string" && configuredCurrency
+        ? configuredCurrency
+        : undefined;
   const numericStock =
     product.stock !== undefined &&
     product.stock !== null &&
@@ -150,7 +154,7 @@ export default async function ProductLayout({ children, params }) {
     ...(sku ? { sku } : {}),
     offers: {
       "@type": "Offer",
-      url: `${siteUrl}/product/${encodeURIComponent(id)}`,
+      url: canonical,
       ...(price !== undefined
         ? {
             price: String(price),
