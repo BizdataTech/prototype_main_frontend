@@ -20,7 +20,7 @@ const ClientPage = () => {
   const { data, error, isLoading } = useSWR(
     `${NEXT_PUBLIC_BACKEND_URL}/api/home-sections`,
     fetcher,
-    { refreshInterval: 5000 },
+    { refreshInterval: 30000, revalidateOnFocus: false },
   );
   console.log("Fetched home sections", data);
 
@@ -260,6 +260,9 @@ const ClientPage = () => {
 
   return (
     <main className="pt-[10rem] sm:pt-[12rem] lg:pt-[16rem] bg-[#f8f9fa] min-h-screen pb-20">
+      <h1 className="sr-only">
+        Fortune Building Materials - UAE Construction and Building Supplies
+      </h1>
       {/* ── 1. TOP PROMOTIONAL / SERVICE STRIP ──────────────────────────── */}
       <ServiceStrip />
 

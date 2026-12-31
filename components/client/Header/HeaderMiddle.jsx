@@ -87,9 +87,9 @@ const HeaderMiddle = () => {
                     return (
                       <Link
                         className="flex items-center justify-between p-3 hover:bg-neutral-100 rounded-xl cursor-pointer text-[1.4rem] transition-colors mb-1 last:mb-0"
-                        href={`/product/${suggestion.variant?._id || suggestion._id}`}
+                        href={`/product/${suggestion._id || suggestion.variant?._id}`}
                         onClick={() => setOpen(false)}
-                        key={suggestion.variant?._id || suggestion._id}
+                        key={suggestion._id || suggestion.variant?._id}
                       >
                         <div className="text-neutral-700 font-medium truncate max-w-[80%]">
                           {suggestion.product_title}

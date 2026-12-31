@@ -130,7 +130,9 @@ export const Details = ({
       <section className="bg-white p-6 flex flex-col gap-4">
         <div className="space-y-2">
           <h1 className="text-[2.2rem] font-medium leading-[3rem]">
-            {product?.parent?.product_title}
+            {product?.parent?.product_title ||
+              product?.product_title ||
+              product?.title}
           </h1>
         </div>
 

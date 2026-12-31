@@ -25,5 +25,34 @@ export const metadata = {
 };
 
 export default function HomePage() {
-  return <HomePageClient />;
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Fortune Building Materials",
+    url: "https://www.fortuneae.com",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Ajman",
+      addressCountry: "AE",
+    },
+  };
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Fortune Building Materials",
+    url: "https://www.fortuneae.com",
+  };
+  return (
+    <>
+      <HomePageClient />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
+      />
+    </>
+  );
 }

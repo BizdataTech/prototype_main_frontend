@@ -15,7 +15,7 @@ export default function DynamicProductCard({ product }) {
 
   if (!product) return null;
 
-  const targetId = product.variant?._id || product._id;
+  const targetId = product._id || product.variant?._id;
   const inWishlist = isInWishlist(targetId) || isInWishlist(product._id);
 
   const regularPrice = Number(product.variant?.price ?? product.price ?? 0);
@@ -98,7 +98,9 @@ export default function DynamicProductCard({ product }) {
         <div className="w-full h-56 md:h-64 rounded-xl overflow-hidden bg-neutral-50 flex items-center justify-center p-3 relative group-hover:bg-neutral-100/60 transition-colors">
           <img
             src={imageSrc}
-            alt={product.product_title || "Building Material"}
+            alt={`${product.product_title || "Building material"} product`}
+            width={600}
+            height={600}
             onError={() => setImgError(true)}
             className="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
             loading="lazy"

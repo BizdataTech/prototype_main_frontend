@@ -46,7 +46,7 @@ const ProductlistSidebar = ({ sidebar = [], filterProducts = () => {}, selectedF
                 <div key={root._id} className="flex flex-col mb-1">
                   <div className="flex items-center justify-between rounded-xl hover:bg-neutral-100/80 transition-colors group">
                     <Link
-                      href={`/category/${root._id}`}
+                      href={`/category/${root.slug || root.category_slug || root._id}`}
                       className="flex-1 flex items-center gap-2 px-2.5 py-1.5 text-[1.3rem] font-bold text-neutral-800 group-hover:text-[#b00015] transition-colors truncate"
                     >
                       <FolderSimple size={15} className="text-neutral-400 group-hover:text-[#b00015] shrink-0" />
@@ -74,7 +74,7 @@ const ProductlistSidebar = ({ sidebar = [], filterProducts = () => {}, selectedF
                           <div key={sub._id} className="flex flex-col">
                             <div className="flex items-center justify-between rounded-lg hover:bg-neutral-100/60 transition-colors group/sub">
                               <Link
-                                href={`/category/${sub._id}`}
+                                href={`/category/${sub.slug || sub.category_slug || sub._id}`}
                                 className="flex-1 px-2 py-1 text-[1.25rem] font-semibold text-[#b00015] hover:underline truncate"
                               >
                                 {sub.title}
@@ -95,7 +95,7 @@ const ProductlistSidebar = ({ sidebar = [], filterProducts = () => {}, selectedF
                                 {sub.subcategories.map((subSub) => (
                                   <Link
                                     key={subSub._id}
-                                    href={`/category/${subSub._id}`}
+                                    href={`/category/${subSub.slug || subSub.category_slug || subSub._id}`}
                                     className="px-2 py-0.5 text-[1.2rem] text-neutral-600 hover:text-black font-medium transition-colors truncate"
                                   >
                                     {subSub.title}

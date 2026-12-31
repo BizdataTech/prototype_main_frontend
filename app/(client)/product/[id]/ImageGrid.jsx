@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export const ImageGrid = ({ images }) => {
+export const ImageGrid = ({ images, productTitle = "Building material" }) => {
   const imageUrls =
     images?.map((img) => (typeof img === "string" ? img : img?.url)).filter(Boolean) || [];
   let [heroImage, setHeroImage] = useState(() => imageUrls[0]);
@@ -19,8 +19,10 @@ export const ImageGrid = ({ images }) => {
         {imageUrls.map((url, index) => (
           <img
             src={url}
-            alt={`product ${index}`}
+            alt={`${productTitle} - view ${index + 1}`}
             key={index}
+            width={96}
+            height={96}
             className={`w-[6rem] h-[6rem] border p-1 cursor-pointer transition-colors ${
               heroImage === url ? "border-black font-bold" : "border-neutral-200"
             }`}
@@ -31,7 +33,9 @@ export const ImageGrid = ({ images }) => {
       </div>
       <img
         src={heroImage || imageUrls[0]}
-        alt="product image"
+        alt={`${productTitle} - main product image`}
+        width={800}
+        height={800}
         className="w-[400px] h-auto object-contain mx-auto"
       />
     </div>

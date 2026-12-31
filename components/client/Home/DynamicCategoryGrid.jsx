@@ -126,7 +126,9 @@ export default function DynamicCategoryGrid() {
               <div className="w-full aspect-square rounded-xl bg-neutral-50 overflow-hidden flex items-center justify-center p-3 mb-3 group-hover:bg-red-50/30 transition-colors">
                 <img
                   src={catImg}
-                  alt={category.title}
+                  alt={`${category.title} building materials category`}
+                  width={400}
+                  height={400}
                   className="w-full h-full object-contain mix-blend-multiply group-hover:scale-108 transition-transform duration-500"
                   loading="lazy"
                   onError={(e) => {

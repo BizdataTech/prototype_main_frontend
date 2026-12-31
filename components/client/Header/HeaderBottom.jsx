@@ -9,18 +9,22 @@ export const HeaderBottom = () => {
   const { rootCategories } = useHeader();
   const pathname = usePathname();
 
-  // Check if current path is under a given category id (root or any descendant)
+  // Check if current path is under a given category slug/id (root or descendant)
   const isCategoryActive = (root) => {
     if (!pathname.startsWith("/category/")) return false;
-    const activeCatId = pathname.split("/category/")[1]?.split("/")[0];
-    if (!activeCatId) return false;
+    const activeCat = pathname.split("/category/")[1]?.split("/")[0];
+    if (!activeCat) return false;
+    const matches = (category) =>
+      category._id === activeCat ||
+      category.slug === activeCat ||
+      category.category_slug === activeCat;
     // Match root itself
-    if (root._id === activeCatId) return true;
+    if (matches(root)) return true;
     // Match any subcategory or grandchild
     return (root.subcategories || []).some(
       (sub) =>
-        sub._id === activeCatId ||
-        (sub.subcategories || []).some((gs) => gs._id === activeCatId)
+        matches(sub) ||
+        (sub.subcategories || []).some((gs) => matches(gs))
     );
   };
 
@@ -33,7 +37,7 @@ export const HeaderBottom = () => {
               const active = isCategoryActive(root);
               return (
                 <div className="group static" key={root._id}>
-                  <Link href={`/category/${root._id}`}>
+                  <Link href={`/category/${root.slug || root.category_slug || root._id}`}>
                     <div
                       className={`px-5 py-4 cursor-pointer border-b-[2.5px] transition-all duration-200 flex items-center gap-1.5 select-none tracking-wide
                         ${
@@ -55,11 +59,13 @@ export const HeaderBottom = () => {
                     <div className="grid grid-cols-5 gap-8 max-w-7xl mx-auto">
                       {root.subcategories && root.subcategories.length > 0 ? (
                         root.subcategories.map((sub) => {
-                          const subActive = pathname === `/category/${sub._id}`;
+                          const subActive =
+                            pathname ===
+                            `/category/${sub.slug || sub.category_slug || sub._id}`;
                           return (
                             <div key={sub._id} className="flex flex-col gap-3">
                               <Link
-                                href={`/category/${sub._id}`}
+                                href={`/category/${sub.slug || sub.category_slug || sub._id}`}
                                 className={`font-bold text-[1.35rem] uppercase tracking-wider pb-1.5 border-b transition-colors
                                   ${
                                     subActive
@@ -72,11 +78,13 @@ export const HeaderBottom = () => {
                               {sub.subcategories && sub.subcategories.length > 0 && (
                                 <div className="flex flex-col gap-2 mt-1">
                                   {sub.subcategories.map((subSub) => {
-                                    const gsActive = pathname === `/category/${subSub._id}`;
+                                    const gsActive =
+                                      pathname ===
+                                      `/category/${subSub.slug || subSub.category_slug || subSub._id}`;
                                     return (
                                       <Link
                                         key={subSub._id}
-                                        href={`/category/${subSub._id}`}
+                                        href={`/category/${subSub.slug || subSub.category_slug || subSub._id}`}
                                         className={`text-[1.3rem] font-medium transition-colors
                                           ${
                                             gsActive

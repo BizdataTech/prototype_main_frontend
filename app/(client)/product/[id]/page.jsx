@@ -124,7 +124,15 @@ const Productpage = () => {
 
         {/* Product Details Container */}
         <div className="flex-1 w-full flex flex-col md:flex-row gap-6 bg-transparent p-6 rounded-2xl border border-neutral-200/80 shadow-sm">
-          <ImageGrid images={effectiveImages} />
+          <ImageGrid
+            images={effectiveImages}
+            productTitle={
+              product?.parent?.product_title ||
+              product?.product_title ||
+              product?.title ||
+              "Building material"
+            }
+          />
           <Details
             product={product}
             addProducttoCart={addProducttoCart}
