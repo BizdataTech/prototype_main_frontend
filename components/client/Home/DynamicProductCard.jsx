@@ -6,6 +6,10 @@ import { Heart, ShoppingCart, Star, Check } from "phosphor-react";
 import { WishlistContext } from "@/context/wishlistContext";
 import { CartContext } from "@/context/cartContext";
 import { toast } from "sonner";
+import {
+  getCloudinaryOptimizedUrl,
+  getCloudinarySrcSet,
+} from "@/utils/cloudinaryImage";
 
 export default function DynamicProductCard({ product }) {
   const { isInWishlist, addToWishlist, removeFromWishlist } = useContext(WishlistContext);
@@ -34,6 +38,15 @@ export default function DynamicProductCard({ product }) {
   const imageSrc = imgError || !rawImage
     ? "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=600&q=80"
     : rawImage;
+  const optimizedImageSrc = getCloudinaryOptimizedUrl(imageSrc, 600);
+  const imageSrcSet = getCloudinarySrcSet(imageSrc, [
+    160,
+    240,
+    320,
+    480,
+    640,
+    800,
+  ]);
 
   const brandName = typeof product.brand === "object"
     ? product.brand?.brand_name || product.brand?.name || ""
@@ -97,7 +110,9 @@ export default function DynamicProductCard({ product }) {
       <Link href={`/product/${targetId}`} className="block relative pt-4 px-4">
         <div className="w-full h-56 md:h-64 rounded-xl overflow-hidden bg-neutral-50 flex items-center justify-center p-3 relative group-hover:bg-neutral-100/60 transition-colors">
           <img
-            src={imageSrc}
+            src={optimizedImageSrc}
+            srcSet={imageSrcSet}
+            sizes="(max-width: 639px) 90vw, (max-width: 767px) 45vw, (max-width: 1023px) 30vw, (max-width: 1279px) 22vw, 300px"
             alt={`${product.product_title || "Building material"} product`}
             width={600}
             height={600}

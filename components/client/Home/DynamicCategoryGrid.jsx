@@ -4,6 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import axios from "axios";
 import { ArrowRight, SquaresFour } from "phosphor-react";
+import {
+  getCloudinaryOptimizedUrl,
+  getCloudinarySrcSet,
+} from "@/utils/cloudinaryImage";
 
 // Fallback high-quality representative images for building material categories if category.image is blank
 const categoryImageMap = {
@@ -116,6 +120,15 @@ export default function DynamicCategoryGrid() {
               category.title?.toLowerCase().replace(/\s+/g, "-")
             ] ||
             "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=400&q=80";
+          const optimizedCatImg = getCloudinaryOptimizedUrl(catImg, 400);
+          const catImgSrcSet = getCloudinarySrcSet(catImg, [
+            80,
+            120,
+            160,
+            240,
+            320,
+            480,
+          ]);
 
           return (
             <Link
@@ -125,7 +138,9 @@ export default function DynamicCategoryGrid() {
             >
               <div className="w-full aspect-square rounded-xl bg-neutral-50 overflow-hidden flex items-center justify-center p-3 mb-3 group-hover:bg-red-50/30 transition-colors">
                 <img
-                  src={catImg}
+                  src={optimizedCatImg}
+                  srcSet={catImgSrcSet}
+                  sizes="(max-width: 639px) 45vw, (max-width: 767px) 30vw, (max-width: 1023px) 22vw, (max-width: 1279px) 15vw, 180px"
                   alt={`${category.title} building materials category`}
                   width={400}
                   height={400}
@@ -133,6 +148,7 @@ export default function DynamicCategoryGrid() {
                   loading="lazy"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
+                    e.currentTarget.srcset = "";
                     e.currentTarget.src =
                       categoryImageMap[slugKey] ||
                       "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=400&q=80";
