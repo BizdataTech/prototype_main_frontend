@@ -13,6 +13,7 @@ export default function ProductShelf({
   viewAllLink = "/products",
   layout = "horizontal",
   limit = 10,
+  pending = false,
 }) {
   const scrollContainerRef = useRef(null);
 
@@ -29,6 +30,43 @@ export default function ProductShelf({
   };
 
   if (!displayedProducts || displayedProducts.length === 0) {
+    if (pending && layout !== "grid") {
+      return (
+        <section className="w-[95%] md:w-[90%] mx-auto my-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+            <div>
+              <div className="h-[27.25px] w-24 bg-neutral-200 rounded-md mb-2 animate-pulse" />
+              <div className="h-[39px] md:h-[48px] w-64 bg-neutral-200 rounded-lg animate-pulse" />
+              <div className="h-[21px] w-72 bg-neutral-200 rounded mt-1 animate-pulse" />
+            </div>
+            <div className="flex items-center gap-4 self-end sm:self-auto">
+              <div className="h-[21px] w-20 bg-neutral-200 rounded animate-pulse" />
+              <div className="hidden sm:flex items-center gap-2">
+                <div className="w-10 h-10 rounded-full bg-neutral-200 animate-pulse" />
+                <div className="w-10 h-10 rounded-full bg-neutral-200 animate-pulse" />
+              </div>
+            </div>
+          </div>
+          <div className="flex items-stretch gap-6 overflow-x-auto pb-4 pt-1 scrollbar-none min-h-[318.625px] md:min-h-[338.625px]">
+            {[...Array(4)].map((_, index) => (
+              <div
+                key={index}
+                className="w-[260px] sm:w-[280px] md:w-[300px] shrink-0 snap-start flex flex-col"
+              >
+                <div className="w-full h-56 md:h-64 rounded-xl bg-neutral-100 animate-pulse" />
+                <div className="p-5 flex flex-col flex-grow">
+                  <div className="h-[18px] w-1/2 bg-neutral-200 rounded animate-pulse mb-1.5" />
+                  <div className="h-[39.875px] w-full bg-neutral-200 rounded animate-pulse" />
+                  <div className="mt-4 pt-3 border-t border-neutral-100">
+                    <div className="h-[44px] w-2/3 bg-neutral-200 rounded animate-pulse" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    }
     return null;
   }
 
@@ -96,7 +134,7 @@ export default function ProductShelf({
       ) : (
         <div
           ref={scrollContainerRef}
-          className="flex items-stretch gap-6 overflow-x-auto pb-4 pt-1 scrollbar-none snap-x snap-mandatory scroll-smooth"
+          className="flex items-stretch gap-6 overflow-x-auto pb-4 pt-1 scrollbar-none snap-x snap-mandatory scroll-smooth min-h-[318.625px] md:min-h-[338.625px]"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {displayedProducts.map((product) => (

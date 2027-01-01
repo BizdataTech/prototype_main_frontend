@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import axios from "axios";
 import useSWR from "swr";
@@ -31,18 +31,64 @@ const ClientPage = () => {
 
   // ── 3. Enrich product listings with live database products ───────────────
   const [enrichedSections, setEnrichedSections] = useState(null);
+  const [enrichmentStatus, setEnrichmentStatus] = useState({});
+  const previousRawSectionIdsRef = useRef(new Set());
 
   useEffect(() => {
     if (!rawSections.length) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setEnrichedSections([]);
+      setEnrichmentStatus({});
+      previousRawSectionIdsRef.current = new Set();
       return;
     }
 
     let cancelled = false;
+    const previousRawSectionIds = previousRawSectionIdsRef.current;
+    previousRawSectionIdsRef.current = new Set(
+      rawSections.map((section) => section._id),
+    );
+
+    setEnrichmentStatus((previous) => {
+      const next = {};
+      rawSections.forEach((section) => {
+        if (section.section_type !== "product_listing") return;
+        const referenceId =
+          typeof section.reference?.id === "object"
+            ? section.reference.id._id ?? section.reference.id
+            : section.reference?.id;
+        const referenceKey = referenceId
+          ? `${section.reference?.type || ""}:${String(referenceId)}`
+          : "";
+        const previousStatus = previous[section._id];
+        const wasPreviouslyAbsent =
+          !previousRawSectionIds.has(section._id);
+        if (!referenceKey) {
+          next[section._id] = {
+            status: "empty",
+            referenceKey: "",
+          };
+        } else if (
+          !wasPreviouslyAbsent &&
+          previousStatus?.referenceKey === referenceKey &&
+          (previousStatus.status === "success" ||
+            previousStatus.status === "empty" ||
+            previousStatus.status === "error")
+        ) {
+          next[section._id] = previousStatus;
+        } else {
+          next[section._id] = {
+            status: "pending",
+            referenceKey,
+          };
+        }
+      });
+      return next;
+    });
 
     const enrich = async () => {
       const cloned = rawSections.map((s) => ({ ...s }));
+      const statusUpdates = {};
 
       await Promise.all(
         cloned.map(async (section) => {
@@ -61,20 +107,57 @@ const ClientPage = () => {
                   `${NEXT_PUBLIC_BACKEND_URL}/api/products?filter=product-list&category=${refId}`,
                 );
                 section.products = prodRes.data?.products || [];
+                statusUpdates[section._id] = {
+                  status:
+                    section.products.length > 0 ? "success" : "empty",
+                  referenceKey: `${section.reference?.type || ""}:${String(refId)}`,
+                };
               } else {
                 const prodRes = await axios.get(
                   `${NEXT_PUBLIC_BACKEND_URL}/api/content-blocks/${refId}?filter=client`,
                 );
                 section.products = prodRes.data?.block?.products || [];
+                statusUpdates[section._id] = {
+                  status:
+                    section.products.length > 0 ? "success" : "empty",
+                  referenceKey: `${section.reference?.type || ""}:${String(refId)}`,
+                };
               }
             } catch {
               section.products = [];
+              statusUpdates[section._id] = {
+                status: "error",
+                referenceKey:
+                  typeof section.reference?.id === "object"
+                    ? `${section.reference?.type || ""}:${String(
+                        section.reference.id._id ??
+                          section.reference.id,
+                      )}`
+                    : `${section.reference?.type || ""}:${String(
+                        section.reference?.id || "",
+                      )}`,
+              };
             }
+          }
+          if (
+            section.section_type === "product_listing" &&
+            !section.reference?.id
+          ) {
+            statusUpdates[section._id] = {
+              status: "empty",
+              referenceKey: "",
+            };
           }
         }),
       );
 
-      if (!cancelled) setEnrichedSections(cloned);
+      if (!cancelled) {
+        setEnrichedSections(cloned);
+        setEnrichmentStatus((previous) => ({
+          ...previous,
+          ...statusUpdates,
+        }));
+      }
     };
 
     enrich();
@@ -83,10 +166,40 @@ const ClientPage = () => {
     };
   }, [data]);
 
-  const displaySections = enrichedSections ?? rawSections;
+  const activeSections =
+    enrichedSections === null
+      ? rawSections
+      : (() => {
+          const enrichedById = new Map(
+            enrichedSections.map((section) => [section._id, section]),
+          );
+          const activeSections = rawSections.map((section) =>
+            enrichedById.has(section._id)
+              ? enrichedById.get(section._id)
+              : section,
+          );
+          return activeSections;
+        })();
+  const removedSections =
+    enrichedSections === null
+      ? []
+      : enrichedSections.filter(
+          (section) =>
+            section.section_type === "product_listing" &&
+            !rawSections.some(
+              (rawSection) => rawSection._id === section._id,
+            ) &&
+            section.products?.length > 0,
+        );
+  const isSectionPending = (section) =>
+    section?.section_type === "product_listing" &&
+    section.layout !== "grid" &&
+    section.reference?.id &&
+    (enrichmentStatus[section._id]?.status === "pending" ||
+      enrichmentStatus[section._id] === undefined);
 
   // ── Loading Skeleton ─────────────────────────────────────────────────────
-  if (isLoading && !displaySections.length) {
+  if (isLoading && !activeSections.length) {
     return (
       <main className="pt-[10rem] sm:pt-[12rem] lg:pt-[16rem] w-[90%] mx-auto py-12 space-y-10 min-h-screen">
         <div className="h-20 bg-neutral-200 rounded-2xl animate-pulse" />
@@ -110,7 +223,7 @@ const ClientPage = () => {
   }
 
   // ── Error State ──────────────────────────────────────────────────────────
-  if (error && !displaySections.length) {
+  if (error && !activeSections.length) {
     return (
       <main className="pt-[10rem] sm:pt-[12rem] lg:pt-[16rem] min-h-screen flex items-center justify-center p-6">
         <div className="text-center space-y-4 max-w-md bg-white p-10 rounded-3xl border border-neutral-200 shadow-lg">
@@ -127,14 +240,14 @@ const ClientPage = () => {
   }
 
   // ── Separate Sections for the exact requested visual hierarchy ───────────
-  const heroSections = displaySections.filter(
+  const heroSections = activeSections.filter(
     (s) => s.section_type === "hero_banner",
   );
-  const midBanners = displaySections.filter(
+  const midBanners = activeSections.filter(
     (s) =>
       s.section_type?.includes("banner") && s.section_type !== "hero_banner",
   );
-  const productSections = displaySections.filter(
+  const productSections = activeSections.filter(
     (s) => s.section_type === "product_listing",
   );
 
@@ -283,6 +396,7 @@ const ClientPage = () => {
           layout={newArrivals.layout || "horizontal"}
           limit={newArrivals.limit || 10}
           viewAllLink={getViewAllLink(newArrivals)}
+          pending={isSectionPending(newArrivals)}
         />
       )}
 
@@ -305,6 +419,7 @@ const ClientPage = () => {
           layout={featuredProducts.layout || "horizontal"}
           limit={featuredProducts.limit || 10}
           viewAllLink={getViewAllLink(featuredProducts)}
+          pending={isSectionPending(featuredProducts)}
         />
       )}
 
@@ -318,6 +433,7 @@ const ClientPage = () => {
           layout={trendingProducts.layout || "horizontal"}
           limit={trendingProducts.limit || 10}
           viewAllLink={getViewAllLink(trendingProducts)}
+          pending={isSectionPending(trendingProducts)}
         />
       )}
 
@@ -331,6 +447,7 @@ const ClientPage = () => {
           layout={bestSellersOrTools.layout || "horizontal"}
           limit={bestSellersOrTools.limit || 10}
           viewAllLink={getViewAllLink(bestSellersOrTools)}
+          pending={isSectionPending(bestSellersOrTools)}
         />
       )}
 
@@ -350,6 +467,18 @@ const ClientPage = () => {
           layout={section.layout || "horizontal"}
           limit={section.limit || 10}
           viewAllLink={getViewAllLink(section)}
+          pending={isSectionPending(section)}
+        />
+      ))}
+      {removedSections.map((section) => (
+        <ProductShelf
+          key={`removed-${section._id}`}
+          title={section.title || "Special Collection"}
+          products={section.products || []}
+          layout={section.layout || "horizontal"}
+          limit={section.limit || 10}
+          viewAllLink={getViewAllLink(section)}
+          pending={false}
         />
       ))}
     </main>

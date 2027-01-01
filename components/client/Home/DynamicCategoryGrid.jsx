@@ -28,6 +28,7 @@ const categoryImageMap = {
   "polycarbonate-sheets":
     "https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&w=600&q=80",
 };
+const CATEGORY_SKELETON_COUNT = 12;
 
 export default function DynamicCategoryGrid() {
   const [categories, setCategories] = useState([]);
@@ -63,16 +64,29 @@ export default function DynamicCategoryGrid() {
 
   if (loading) {
     return (
-      <section className="w-[95%] md:w-[90%] mx-auto my-12">
+      <section className="w-[95%] md:w-[90%] mx-auto my-14">
         <div className="flex items-center justify-between mb-8">
-          <div className="h-8 bg-neutral-200 rounded-lg w-48 animate-pulse" />
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <div className="w-[18px] h-[18px] bg-neutral-200 rounded animate-pulse" />
+              <div className="h-[18px] w-28 bg-neutral-200 rounded animate-pulse" />
+            </div>
+            <div className="h-[39px] md:h-[48px] w-64 bg-neutral-200 rounded-lg animate-pulse" />
+          </div>
+          <div className="h-[21px] w-20 bg-neutral-200 rounded animate-pulse" />
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5">
-          {[...Array(6)].map((_, i) => (
+          {[...Array(CATEGORY_SKELETON_COUNT)].map((_, i) => (
             <div
               key={i}
-              className="h-44 bg-neutral-100 rounded-2xl animate-pulse"
-            />
+              className="group flex flex-col bg-white rounded-2xl p-4 border border-neutral-200/90"
+            >
+              <div className="w-full aspect-square rounded-xl bg-neutral-50 overflow-hidden flex items-center justify-center p-3 mb-3">
+                <div className="w-full h-full bg-neutral-100 rounded-lg animate-pulse" />
+              </div>
+              <div className="h-[21px] w-3/4 bg-neutral-200 rounded animate-pulse" />
+              <div className="h-[17.25px] w-1/2 bg-neutral-200 rounded animate-pulse mt-1" />
+            </div>
           ))}
         </div>
       </section>
